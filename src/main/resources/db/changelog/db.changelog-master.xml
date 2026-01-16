@@ -6,5 +6,7 @@
         http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
 	<include file="db/changelog/schema/schema-setup.xml" />
+	<include file="db/changelog/fix/init-schema-precondition.xml"/>
 	<include file="db/changelog/data/insert-data.xml" context="dev" />
+	<include file="db/changelog/migrations/refactor-owners-table.xml" context="dev"/>
 </databaseChangeLog>
