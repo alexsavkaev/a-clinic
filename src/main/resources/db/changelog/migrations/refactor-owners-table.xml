@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+	<changeSet id="init-owners_basic-schema" author="vilar">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="owners_basic"/>
+			</not>
+		</preConditions>
+		<createTable tableName="owners_basic">
+			<column name="id" type="INT" autoIncrement="true">
+				<constraints primaryKey="true" nullable="false"/>
+			</column>
+			<column name="first_name" type="VARCHAR(30)"/>
+			<column name="last_name" type="VARCHAR(30)"/>
+		</createTable>
+	</changeSet>
+
+	<changeSet id="init-owners_contact-schema" author="vilar">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="owners_contact"/>
+			</not>
+		</preConditions>
+		<createTable tableName="owners_contact">
+			<column name="owner_id" type="INT">
+				<constraints primaryKey="true" nullable="false"
+							 foreignKeyName="fk_owner_id_owners_basic"
+							 references="owners_basic(id)"/>
+			</column>
+			<column name="address" type="VARCHAR(50)"/>
+			<column name="city" type="VARCHAR(40)"/>
+			<column name="telephone" type="VARCHAR(10)"/>
+		</createTable>
+	</changeSet>
+
+	<changeSet id="move-data-from-owners" author="vilar">
+		<sql>
+			INSERT INTO owners_basic (id, first_name, last_name)
+			SELECT id, first_name, last_name FROM owners;
+		</sql>
+
+		<sql>
+			INSERT INTO owners_contact (owner_id, address, city, telephone)
+			SELECT id, address, city, telephone FROM owners;
+		</sql>
+
+		<sql>
+			SELECT setval(pg_get_serial_sequence('owners_basic', 'id'), (SELECT MAX(id) FROM owners_basic));
+		</sql>
+
+		<rollback>
+			<dropTable tableName="owners_contact"/>
+			<dropTable tableName="owners_basic"/>
+		</rollback>
+	</changeSet>
+
+	<changeSet id="add-index-owners_basic-schema" author="vilar">
+		<createIndex tableName="owners_basic" indexName="idx_owners_basic_last_name">
+			<column name="last_name"/>
+		</createIndex>
+
+		<rollback>
+			<dropIndex indexName="idx_owners_basic_last_name"
+					   tableName="owners_basic"/>
+		</rollback>
+	</changeSet>
+
+	<changeSet id="drop-pets-fk" author="vilar">
+		<dropForeignKeyConstraint baseTableName="pets" constraintName="fk_pets_owner"/>
+
+		<rollback>
+			<addForeignKeyConstraint baseTableName="pets" baseColumnNames="owner_id" constraintName="fk_pets_owner"
+									 referencedTableName="owners" referencedColumnNames="id"/>
+		</rollback>
+	</changeSet>
+
+	<changeSet id="add-new-pets-fk" author="vilar">
+		<addForeignKeyConstraint
+			baseTableName="pets"
+			baseColumnNames="owner_id"
+			constraintName="fk_pets_owners_basic"
+			referencedTableName="owners_basic"
+			referencedColumnNames="id"/>
+
+		<rollback>
+			<dropForeignKeyConstraint baseTableName="pets" constraintName="fk_pets_owners_basic"/>
+		</rollback>
+	</changeSet>
+
+	<changeSet id="remove-owners-table" author="vilar">
+		<preConditions onFail="MARK_RAN" onError="HALT">
+			<and>
+				<tableExists tableName="owners_basic"/>
+				<tableExists tableName="owners_contact"/>
+				<sqlCheck expectedResult="1">
+					SELECT CASE WHEN EXISTS (SELECT 1 FROM owners_basic) THEN 1 ELSE 0 END
+				</sqlCheck>
+				<sqlCheck expectedResult="1">
+					SELECT CASE WHEN EXISTS (SELECT 1 FROM owners_contact) THEN 1 ELSE 0 END
+				</sqlCheck>
+			</and>
+		</preConditions>
+
+		<dropTable tableName="owners"/>
+
+		<rollback>
+			<createTable tableName="owners">
+				<column name="id" type="INT" autoIncrement="true">
+					<constraints primaryKey="true" nullable="false"/>
+				</column>
+				<column name="first_name" type="VARCHAR(30)"/>
+				<column name="last_name" type="VARCHAR(30)"/>
+				<column name="address" type="VARCHAR(50)"/>
+				<column name="city" type="VARCHAR(40)"/>
+				<column name="telephone" type="VARCHAR(10)"/>
+			</createTable>
+
+			<sql>
+				INSERT INTO owners (id, first_name, last_name, address, city, telephone)
+				SELECT ob.id, ob.first_name, ob.last_name, oc.address, oc.city, oc.telephone
+				FROM owners_basic ob
+				JOIN owners_contact oc ON oc.owner_id = ob.id;
+			</sql>
+		</rollback>
+	</changeSet>
+</databaseChangeLog>
