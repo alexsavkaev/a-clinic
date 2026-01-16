@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+
+	<!-- Fix preConditions of tables schema from HALT to MARK_RAN-->
+
+	<changeSet id="001-init-vets-schema" author="vilar" runAlways="true">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="vets"/>
+			</not>
+		</preConditions>
+	</changeSet>
+	<changeSet id="002-init-specialties-schema" author="vilar" runAlways="true">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="specialties"/>
+			</not>
+		</preConditions>
+	</changeSet>
+	<changeSet id="003-init-types-schema" author="vilar" runAlways="true">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="types"/>
+			</not>
+		</preConditions>
+	</changeSet>
+	<changeSet id="004-init-owners-schema" author="vilar" runAlways="true">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="owners"/>
+			</not>
+		</preConditions>
+	</changeSet>
+	<changeSet id="005-init-vet-specialties-schema" author="vilar" runAlways="true">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="vet_specialties"/>
+			</not>
+		</preConditions>
+	</changeSet>
+	<changeSet id="006-init-pets-schema" author="vilar" runAlways="true">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="pets"/>
+			</not>
+		</preConditions>
+	</changeSet>
+	<changeSet id="007-init-visits-schema" author="vilar" runAlways="true">
+		<preConditions onFail="MARK_RAN">
+			<not>
+				<tableExists tableName="visits"/>
+			</not>
+		</preConditions>
+	</changeSet>
+</databaseChangeLog>
