@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+		  http://www.liquibase.org/xml/ns/dbchangelog
+          https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+	<changeSet id="003-split-owners-into-basic-and-contact" author="petclinic">
+		<preConditions onFail="HALT">
+			<tableExists tableName="owners"/>
+		</preConditions>
+
+		<dropForeignKeyConstraint
+			baseTableName="pets"
+			constraintName="fk_pets_owners"/>
+
+		<renameTable oldTableName="owners" newTableName="owners_old"/>
+
+		<createTable tableName="owners_basic">
+			<column name="id" type="INT">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_owners-basic"/>
+			</column>
+			<column name="first_name" type="VARCHAR(30)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="last_name" type="VARCHAR(30)">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<createIndex tableName="owners_basic" indexName="idx_owners_basic_last_name">
+			<column name="last_name"/>
+		</createIndex>
+
+		<createTable tableName="owners_contact">
+			<column name="owner_id" type="INT">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_owners_contact"/>
+			</column>
+			<column name="address" type="VARCHAR(255)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="city" type="VARCHAR(80)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="telephone" type="varchar(20)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="email" type="varchar(255)"/>
+		</createTable>
+
+		<addForeignKeyConstraint
+				baseTableName="owners_contact"
+				baseColumnNames="owner_id"
+				constraintName="fk_owners_contact_basic"
+				referencedTableName="owners_basic"
+				referencedColumnNames="id"
+				onDelete="CASCADE"/>
+
+		<sql>
+			INSERT INTO owners_basic (id, first_name, last_name)
+			SELECT id, first_name, last_name
+			FROM owners_old
+		</sql>
+
+		<sql>
+			INSERT INTO owners_contact (owner_id, address, city, telephone, email)
+			SELECT id, address, city, telephone, NULL
+			FROM owners_old;
+		</sql>
+
+		<addForeignKeyConstraint
+			baseTableName="pets"
+			baseColumnNames="owner_id"
+			constraintName="fk_pets_owners"
+			referencedTableName="owners_basic"
+			referencedColumnNames="id"/>
+
+		<dropTable tableName="owners_old"/>
+
+		<rollback>
+			<dropForeignKeyConstraint
+				baseTableName="pets"
+				constraintName="fk_pets_owners"/>
+
+			<dropTable tableName="owners_contact"/>
+
+			<createTable tableName="owners">
+				<column name="id" type="INT">
+					<constraints nullable="false" primaryKey="true" primaryKeyName="pk_owners"/>
+				</column>
+				<column name="first_name" type="VARCHAR(30)">
+					<constraints nullable="false"/>
+				</column>
+				<column name="last_name" type="VARCHAR(30)">
+					<constraints nullable="false"/>
+				</column>
+				<column name="address" type="VARCHAR(255)">
+					<constraints nullable="false"/>
+				</column>
+				<column name="city" type="VARCHAR(80)">
+					<constraints nullable="false"/>
+				</column>
+				<column name="telephone" type="VARCHAR(80)">
+					<constraints nullable="false"/>
+				</column>
+			</createTable>
+
+			<createIndex tableName="owners" indexName="idx_owners_last_name">
+				<column name="last_name"/>
+			</createIndex>
+
+			<sql>
+				INSERT INTO owners (id, first_name, last_name, address, city, telephone)
+				SELECT b.id, b.first_name, b.last_name, c.address, c.city, c.telephone
+				FROM owners_basic b
+				JOIN owners_contact c ON c.owner_id = b.id;
+			</sql>
+
+			<addForeignKeyConstraint
+					baseTableName="pets"
+					baseColumnNames="owner_id"
+					constraintName="fk_pets_owners"
+					referencedTableName="owners"
+					referencedColumnNames="id"/>
+		</rollback>
+	</changeSet>
+
+</databaseChangeLog>
