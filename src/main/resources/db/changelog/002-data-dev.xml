@@ -33,87 +33,118 @@
 		</insert>
 	</changeSet>
 
-	<changeSet id="002-02-owners" author="petclinic" context="dev">
-		<insert tableName="owners">
+	<changeSet id="002-02-owners-split" author="petclinic" context="dev">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="1"/>
 			<column name="first_name" value="George"/>
 			<column name="last_name" value="Franklin"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="1"/>
 			<column name="address" value="110 W. Liberty St."/>
 			<column name="city" value="Madison"/>
 			<column name="telephone" value="6085551023"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="2"/>
 			<column name="first_name" value="Betty"/>
 			<column name="last_name" value="Davis"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="2"/>
 			<column name="address" value="638 Cardinal Ave."/>
 			<column name="city" value="Sun Prairie"/>
 			<column name="telephone" value="6085551749"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="3"/>
 			<column name="first_name" value="Eduardo"/>
 			<column name="last_name" value="Rodriquez"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="3"/>
 			<column name="address" value="2693 Commerce St."/>
 			<column name="city" value="McFarland"/>
 			<column name="telephone" value="6085558763"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="4"/>
 			<column name="first_name" value="Harold"/>
 			<column name="last_name" value="Davis"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="4"/>
 			<column name="address" value="3675 Prairie Lane"/>
 			<column name="city" value="Madison"/>
 			<column name="telephone" value="6085553198"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="5"/>
 			<column name="first_name" value="Peter"/>
 			<column name="last_name" value="McTavish"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="5"/>
 			<column name="address" value="1266 St. James St."/>
 			<column name="city" value="Madison"/>
 			<column name="telephone" value="6085552674"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="6"/>
 			<column name="first_name" value="Jean"/>
 			<column name="last_name" value="Coleman"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="6"/>
 			<column name="address" value="5643 N. Raven Rd."/>
 			<column name="city" value="Sun Prairie"/>
 			<column name="telephone" value="6085555474"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="7"/>
 			<column name="first_name" value="Jeff"/>
 			<column name="last_name" value="Black"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="7"/>
 			<column name="address" value="4289 S. Lakeview Ave."/>
 			<column name="city" value="Madison"/>
 			<column name="telephone" value="6085555346"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="8"/>
 			<column name="first_name" value="Maria"/>
 			<column name="last_name" value="Escobito"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="8"/>
 			<column name="address" value="563 Friendly Dr."/>
 			<column name="city" value="Windsor"/>
 			<column name="telephone" value="6085555487"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="9"/>
 			<column name="first_name" value="David"/>
 			<column name="last_name" value="Schroeder"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="9"/>
 			<column name="address" value="1843 Oak Circle"/>
 			<column name="city" value="Madison"/>
 			<column name="telephone" value="6085556432"/>
 		</insert>
-		<insert tableName="owners">
+		<insert tableName="owners_basic">
 			<column name="id" valueNumeric="10"/>
 			<column name="first_name" value="Carlos"/>
 			<column name="last_name" value="Estaban"/>
+		</insert>
+		<insert tableName="owners_contact">
+			<column name="owner_id" valueNumeric="10"/>
 			<column name="address" value="1024 Adams St."/>
 			<column name="city" value="Madison"/>
 			<column name="telephone" value="6085559053"/>
 		</insert>
+
 	</changeSet>
 
 	<changeSet id="002-03-pets" author="petclinic" context="dev">
