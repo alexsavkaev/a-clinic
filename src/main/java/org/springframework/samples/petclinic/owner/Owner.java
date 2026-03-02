@@ -27,7 +27,6 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
@@ -58,11 +57,10 @@ public class Owner extends Person {
 
 	@Column
 	@NotBlank
-	@Pattern(regexp = "\\d{10}", message = "{telephone.invalid}")
+	@Pattern(regexp = "^(?:\\+7|8)?\\d{10}$", message = "{telephone.invalid}")
 	private String telephone;
 
-	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-	@JoinColumn(name = "owner_id")
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "owner")
 	@OrderBy("name")
 	private final List<Pet> pets = new ArrayList<>();
 
@@ -96,6 +94,7 @@ public class Owner extends Person {
 
 	public void addPet(Pet pet) {
 		if (pet.isNew()) {
+			pet.setOwner(this);
 			getPets().add(pet);
 		}
 	}
