@@ -23,11 +23,11 @@ public class ClinicRestService {
 	}
 
 	public List<OwnerDto> getAllOwnersFull() {
-		return ownerMapper.toDtoList(ownerRepository.findAll());
+		return ownerMapper.toFullDtoList(ownerRepository.findAll());
 	}
 
-	public List<OwnerLiteDto> getAllOwnersLite() {
-		return ownerMapper.toLiteDtoList(ownerRepository.findAll());
+	public List<OwnerDto> getAllOwnersShort() {
+		return ownerMapper.toShortDtoList(ownerRepository.findAll());
 	}
 
 }

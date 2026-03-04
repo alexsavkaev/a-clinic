@@ -22,9 +22,9 @@ public class ClinicRestController {
 		return clinicRestService.getAllOwnersFull();
 	}
 
-	@GetMapping("/api/owners/lite")
-	public List<OwnerLiteDto> getOwnersLite() {
-		return clinicRestService.getAllOwnersLite();
+	@GetMapping("/api/owners/short")
+	public List<OwnerDto> getOwnersShort() {
+		return clinicRestService.getAllOwnersShort();
 	}
 
 }

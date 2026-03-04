@@ -2,6 +2,7 @@ package org.springframework.samples.petclinic.owner.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 import org.springframework.samples.petclinic.owner.Pet;
 import org.springframework.samples.petclinic.owner.dto.PetDto;
 
@@ -16,6 +17,12 @@ public interface PetMapper {
 	@Mapping(source = "type.name", target = "typeName")
 	@Mapping(source = "visits", target = "visitDtos")
 	PetDto toDto(Pet pet);
+
+	@Named("toShortDto")
+	@Mapping(target = "ageInYears", ignore = true)
+	@Mapping(source = "type.name", target = "typeName")
+	@Mapping(target = "visitDtos", ignore = true)
+	PetDto toShortDto(Pet pet);
 
 	List<PetDto> toDtoList(List<Pet> pets);
 
